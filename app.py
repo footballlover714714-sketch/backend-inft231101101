@@ -1,14 +1,14 @@
-from flask import Flask
+from http.server import HTTPServer, BaseHTTPRequestHandler
 
-app = Flask(__name__)
-
-@app.route("/")
-def home():
-    return {
-        "message": "AWS Backend Successfully Deployed",
-        "name": "Rana Asad",
-        "registration": "inft231101101"
-    }
+class Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.send_header("Content-type", "text/plain")
+        self.end_headers()
+        self.wfile.write(
+            b"CI/CD Pipeline Live - Verified by inft231101101\n"
+        )
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    print("Starting server on port 8080...")
+    HTTPServer(("0.0.0.0", 8080), Handler).serve_forever()
